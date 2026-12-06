@@ -21,7 +21,7 @@ def generate_launch_description():
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(
                 os.path.join(gz_pkg, 'launch', 'gz_sim.launch.py')),
-            launch_arguments={'gz_args': '-r empty.sdf'}.items()),
+                launch_arguments={'gz_args': '-r ' + os.path.join(pkg, 'worlds', 'pick_place.sdf')}.items()),
         Node(package='ros_gz_bridge', executable='parameter_bridge',
              arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock']),
         Node(package='robot_state_publisher', executable='robot_state_publisher',
