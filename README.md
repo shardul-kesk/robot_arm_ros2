@@ -73,14 +73,6 @@ If the commander says "Action server not available", the simulation isn't runnin
 | `gazebo.launch.py` | Arm in Gazebo, no control |
 | `view.launch.py` | A simple test box in RViz |
 
-## Things that went wrong (and what fixed them)
-
-- **Gazebo ran at 5 FPS on WSL.** It was rendering on the CPU. Setting `GALLIUM_DRIVER=d3d12` and `MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA` moved it to the GPU (about 70 FPS). I added both to `~/.bashrc`.
-- **The cube got dragged across the floor.** Lifting in one move pulled it along. Lifting in two smaller stages fixed it.
-- **The arm couldn't reach the cube.** With the base on the floor the arm reaches only about 0.3 m, so the cube had to sit within that.
-- **Controllers failed to start on a second run.** Leftover Gazebo processes from the last run were the cause, hence the `pkill -f gz` step.
-- **Publishing to the trajectory topic dropped messages.** Sending goals through the action interface was reliable, so the commander uses actions.
-
 ## Limits
 
 - Simulation only. I haven't run this on a real arm.
