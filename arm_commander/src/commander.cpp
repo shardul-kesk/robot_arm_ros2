@@ -80,7 +80,7 @@ int main(int argc, char ** argv)
 
   // Pose order: pan, lift, elbow, wrist_flex, wrist_roll
   if (!check("home, wrist turned", arm({0.0, 0.0, 0.0, 0.0, 1.57}, 1.0))) return 1;
-  if (!check("open gripper", gripper(OPEN, 2.0))) return 1;
+  if (!check("open gripper", gripper(OPEN, 1.0))) return 1;
   if (!check("approach", arm({0.06, 0.8, 0.8, 0.0, 1.57}, 1.0))) return 1;
   if (!check("grasp pose", arm({0.06, 0.39, 0.39, 0.0, 1.57}, 1.0))) return 1;
 
@@ -91,9 +91,9 @@ int main(int argc, char ** argv)
   if (!check("lift a little", arm({0.06, -0.5, 0.75, 0.0, 1.57}, 1.0))) return 1;
   if (!check("lift", arm({0.06, -1.0, 1.0, 0.0, 1.57}, 1.0))) return 1;
   if (!check("carry", arm({1.0, -1.0, 1.0, 0.0, 1.57}, 1.0))) return 1;
-  if (!check("lower", arm({1.0, 0.39, 0.39, 0.0, 1.57}, 1.0))) return 1;
+  if (!check("lower", arm({1.0, 0.41, 0.39, 0.0, 1.57}, 1.0))) return 1;
   if (!check("release", gripper(OPEN, 1.0))) return 1;
-  if (!check("lift clear", arm({0.8, 0.8, 0.8, 0.0, 1.57}, 1.0))) return 1;
+  if (!check("lift clear", arm({0.8, -0.5, 0.8, 0.0, 1.57}, 1.0))) return 1;
   if (!check("home", arm({0.0, 0.0, 0.0, 0.0, 1.57}, 1.0))) return 1;
 
   RCLCPP_INFO(node->get_logger(), "Pick and place finished");
