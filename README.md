@@ -2,7 +2,9 @@
 
 A simulated 5-DOF robot arm (SO-101) that picks up a cube and puts it down somewhere else. Built with ROS 2 Jazzy, Gazebo and `ros2_control`, driven by a C++ node.
 
-(https://github.com/user-attachments/assets/0ed55187-2975-47c1-b5ab-25613e81668d)
+https://github.com/user-attachments/assets/86d75e2e-7cbe-43e2-b38d-1d8459cb0582
+
+Demo sped up 3×.
 
 ## What it does
 
